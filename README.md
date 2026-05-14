@@ -181,32 +181,6 @@ python embedding/s2r_lmg_profile_pipeline.py \
   --generate_embeddings
 ```
 
-For TA:
-
-```bash
-python embedding/s2r_lmg_profile_pipeline.py \
-  --dataset TA \
-  --train_file unprocess_train_dataset/TA.tr.raw.txt \
-  --output_dir semantic_cache/TA \
-  --entity both \
-  --make_prompts \
-  --generate_profiles \
-  --generate_embeddings
-```
-
-For YM:
-
-```bash
-python embedding/s2r_lmg_profile_pipeline.py \
-  --dataset YM \
-  --train_file unprocess_train_dataset/YM.tr.raw.txt \
-  --output_dir semantic_cache/YM \
-  --entity both \
-  --make_prompts \
-  --generate_profiles \
-  --generate_embeddings
-```
-
 ### 5.3 Test on a Small Subset
 
 To test the pipeline before processing all users/items:
@@ -344,38 +318,3 @@ BPR optimization
 No online LLM inference is involved during iterative training. The additional online cost only comes from lightweight operations over precomputed semantic embeddings.
 
 ---
-
-## 10. Reproducibility Checklist
-
-Before running experiments, please check:
-
-- [ ] Raw data has been split into train/validation/test sets.
-- [ ] `*.tr.raw.txt` contains training interactions only.
-- [ ] No validation/test interactions are used in prompt construction.
-- [ ] `OPENAI_API_KEY` is set as an environment variable.
-- [ ] No API key is hard-coded in any script.
-- [ ] Generated user/item embeddings align with user/item ID mappings.
-- [ ] Semantic embedding paths in the config match generated files.
-- [ ] The same train/validation/test split is used for all baselines.
-- [ ] Early stopping and evaluation settings are consistent across models.
-
----
-
-## 11. Notes for Reviewers
-
-The uploaded code includes the previously missing scripts for train-only prompt construction, LLM-based profile generation, and semantic embedding generation.
-
-These scripts clarify that LLM-generated profiles are built from training interactions only. The validation and test sets are never used for semantic profile construction or embedding generation.
-
----
-
-## 12. Citation
-
-```bibtex
-@inproceedings{s2rlmg,
-  title     = {Scoring-to-Ranking: A Language Model-Guided Graph Framework for Multi-Criteria Rating},
-  author    = {Anonymous},
-  booktitle = {Anonymous Submission},
-  year      = {2026}
-}
-```
