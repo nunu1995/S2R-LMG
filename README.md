@@ -280,15 +280,3 @@ In particular:
 - unknown semantic entity IDs are rejected; and
 - every non-padding user/item used by the RecBole dataset must have a criterion-specific semantic embedding.
 
-If an entity appears in the RecBole dataset but has no training-derived semantic profile, model initialization raises an error rather than constructing a fallback representation.
-
-## Notes on Reproducibility
-
-- Profiles are built from **training interactions only**.
-- The data split uses random seed 42 in `data/preprocess.py`.
-- The default RecBole seed is 42 with reproducibility enabled.
-- The criterion-specific semantic embeddings are fixed inputs; only the semantic adapters and recommendation model are optimized during recommendation training.
-
-## Current Scope
-
-The repository contains the main S2R-LMG implementation described above. The fixed-template profile (`w/ TP`) ablation is not implemented in this code package.
