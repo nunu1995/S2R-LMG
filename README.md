@@ -267,16 +267,3 @@ This parameter can be varied directly for sensitivity experiments, for example:
 
 Run separate experiments for each value.
 
-## Strict Input and Error Handling
-
-This implementation intentionally uses strict validation and does not silently repair invalid inputs.
-
-In particular:
-
-- there is no `try/except` fallback that suppresses errors;
-- missing profiles or embeddings are not replaced with zeros;
-- incomplete criterion-specific profile grids are rejected;
-- criterion-order mismatches are rejected;
-- unknown semantic entity IDs are rejected; and
-- every non-padding user/item used by the RecBole dataset must have a criterion-specific semantic embedding.
-
